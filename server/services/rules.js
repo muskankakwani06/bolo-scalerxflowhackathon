@@ -32,7 +32,11 @@ export function extractAnswer({ slot, text, mode, patient }) {
 
   ex.language = detectLanguage(raw);
   ex.redFlags = findRedFlags(raw, patient);
-  ex.phrases = [...symptoms, ...meds].map((m) => ({ original: m.matched, english: m.english, unclear: false }));
+  ex.phrases = [
+    ...symptoms.map((m) => ({ original: m.matched, english: m.english, unclear: false })),
+    // Medicines described by colour are never identified: always "check with patient".
+    ...meds.map((m) => ({ original: m.matched, english: `${m.english} – check with patient`, unclear: true })),
+  ];
   ex.otherSymptoms = symptoms.map((m) => m.english);
 
   // Facts patients often volunteer whatever the question was.

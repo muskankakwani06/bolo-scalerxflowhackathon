@@ -38,6 +38,8 @@ test("an age is not mistaken for a duration", () => {
 test("unknown medicines are never guessed", () => {
   const ex = rules.extractAnswer({ slot: "meds", text: "haan ek goli leta hoon dukaan wali", mode: "open", patient: {} });
   assert.match(ex.meds.english, /unclear – check with patient/);
+  const colour = rules.extractAnswer({ slot: "meds", text: "peeli goli li thi", mode: "open", patient: {} });
+  assert.equal(colour.phrases[0].unclear, true);
 });
 
 test("prescription explanation in Hindi has no guesswork", () => {
