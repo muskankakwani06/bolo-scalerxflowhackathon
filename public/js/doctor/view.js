@@ -1,8 +1,8 @@
 /** HTML for the doctor's screen. Pure functions: patient in, HTML string out. */
-import { LANGUAGES } from "/shared/languages.js";
+import { languageName } from "/shared/languages.js";
 import { esc } from "../lib/dom.js";
 
-const langName = (code) => LANGUAGES[code]?.name ?? "Unknown";
+const langName = (code) => languageName(code) ?? "Unknown";
 const ageSex = (p) => [p.sex ? p.sex[0].toUpperCase() + p.sex.slice(1) : null, p.age].filter(Boolean).join(", ") || "Age/sex unknown";
 const yesNo = (v) => (v == null ? "—" : v ? "Yes" : "No");
 const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });

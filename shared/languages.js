@@ -1,14 +1,16 @@
 /**
  * Everything Bolo says, per language.
  *
- * Supported: hi (Hindi, also used for Hinglish), bho (Bhojpuri), or (Odia), en (English).
+ * Supported: hi (Hindi, also used for Hinglish), bho (Bhojpuri), or (Odia), bn (Bengali), en (English).
+ * Wispr Flow types in the script of the language spoken, so the script tells us the language.
+ * Other Indian scripts are recognised (OTHER_LANGUAGES) and Bolo replies to them in Hindi.
  * To add a language: copy the `en` block, translate every string, and add the
  * code to LANGUAGE_CODES. Strings are spoken aloud, so keep them short and plain.
  *
  * NOTE: Bhojpuri and Odia strings should be reviewed by a native speaker.
  */
 
-export const LANGUAGE_CODES = ["hi", "bho", "or", "en"];
+export const LANGUAGE_CODES = ["hi", "bho", "or", "bn", "en"];
 export const DEFAULT_LANGUAGE = "hi";
 
 const spaced = (token) => String(token).split("").join(" ");
@@ -140,6 +142,48 @@ export const LANGUAGES = {
     },
   },
 
+  bn: {
+    name: "Bengali",
+    tts: "bn-IN",
+    greet: "नमस्ते, मैं बोलो हूँ। अपनी भाषा में बोलिए।",
+    resume: "আপনি আগে কথা শুরু করেছিলেন। সেখান থেকেই এগোচ্ছি।",
+    notHeard: "আমি শুনতে পাইনি। আবার বলুন।",
+    lowConfidence: "মাফ করবেন, বুঝতে পারিনি। আর একবার বলুন।",
+    yesNoHint: "হ্যাঁ বা না বলুন, অথবা 1 বা 2 টিপুন।",
+    endSilent: "কোনো অসুবিধা নেই। আপনার তথ্য সেভ হয়ে গেছে। কাউন্টারে আপনার টোকেন বলুন। ধন্যবাদ।",
+    emergency: "এটা জরুরি। দয়া করে এখনই ইমার্জেন্সি কাউন্টারে যান।",
+    confirmIntro: "আপনি বললেন:",
+    confirmAsk: "এটা কি ঠিক? হ্যাঁ বা না বলুন।",
+    whatWrong: "কী ভুল আছে? বলুন।",
+    token: (t) => `আপনার টোকেন নম্বর ${spaced(t)}।`,
+    tokenRepeatHint: "আবার শুনতে 1 টিপুন।",
+    thanks: "ধন্যবাদ। ডাক্তার আপনাকে শীঘ্রই ডাকবেন।",
+    checkinAsk: "নমস্কার, বোলো থেকে বলছি। আজ ওষুধ খেয়েছেন? হ্যাঁ হলে 1, না হলে 2। শরীর বেশি খারাপ হলে 3 টিপুন।",
+    checkinThanks: "ধন্যবাদ। নিজের খেয়াল রাখবেন।",
+    questions: {
+      complaint: { open: "বলুন, আপনার কী সমস্যা?" },
+      intake: { open: "আপনার বয়স কত, আর আপনি পুরুষ না মহিলা?" },
+      duration: { open: "এই সমস্যা কবে থেকে?", yesNo: "এক সপ্তাহের বেশি হয়েছে কি?" },
+      location: { open: "শরীরের কোথায় ব্যথা বা সমস্যা?" },
+      fever: { open: "জ্বর আছে কি?", yesNo: "জ্বর আছে কি?" },
+      meds: { open: "এখন কোনো ওষুধ খাচ্ছেন? তার নাম বা রং বলুন।", yesNo: "এখন কোনো ওষুধ খাচ্ছেন কি?" },
+      history: { open: "আগে কখনো প্রেশার, সুগার বা টিবি হয়েছে?", yesNo: "আগে কখনো প্রেশার, সুগার বা টিবি হয়েছে?" },
+      pregnancy: { open: "আপনি কি গর্ভবতী?", yesNo: "আপনি কি গর্ভবতী?" },
+    },
+    labels: { since: "কবে থেকে", where: "কোথায়", fever: "জ্বর", meds: "ওষুধ", history: "আগের অসুখ", yes: "হ্যাঁ", no: "না" },
+    rx: {
+      times: { 1: "এক", 2: "দুই", 3: "তিন", 4: "চার" },
+      medicine: (i, name) => `ওষুধ ${i} (${name}):`,
+      perDay: (n) => `দিনে ${n} বার`,
+      unknownFrequency: "কতবার খাবেন ডাক্তারকে জিজ্ঞেস করুন",
+      after: "খাওয়ার পরে",
+      before: "খাওয়ার আগে",
+      night: "রাতে শোয়ার আগে",
+      days: (d) => `${d} দিন`,
+      unclear: (line) => `ডাক্তারের পরামর্শ: "${line}"। না বুঝলে ডাক্তারকে জিজ্ঞেস করুন।`,
+    },
+  },
+
   en: {
     name: "English",
     tts: "en-IN",
@@ -182,6 +226,16 @@ export const LANGUAGES = {
     },
   },
 };
+
+/** Recognised from their script but without Bolo strings yet: Bolo replies in Hindi. */
+export const OTHER_LANGUAGES = { ta: "Tamil", te: "Telugu", kn: "Kannada", ml: "Malayalam", gu: "Gujarati", pa: "Punjabi" };
+
+/** Display name for any detected language; notes when Bolo replied in Hindi instead. */
+export function languageName(code) {
+  if (LANGUAGES[code]) return LANGUAGES[code].name;
+  if (OTHER_LANGUAGES[code]) return `${OTHER_LANGUAGES[code]} (Bolo replied in Hindi)`;
+  return null;
+}
 
 /** Strings for a language, falling back to Hindi for unknown codes. */
 export function lang(code) {

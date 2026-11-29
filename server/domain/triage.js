@@ -27,7 +27,7 @@ export function matchGlossary(text) {
   return found;
 }
 
-const PAIN_OR_BLEEDING = ["dard", "pain", "khoon", "bleeding", "दर्द", "दरद", "खून", "ବିନ୍ଧା", "ଯନ୍ତ୍ରଣା", "ରକ୍ତ"];
+const PAIN_OR_BLEEDING = ["dard", "pain", "khoon", "bleeding", "दर्द", "दरद", "खून", "ବିନ୍ଧା", "ଯନ୍ତ୍ରଣା", "ରକ୍ତ", "ব্যথা", "রক্ত"];
 
 /**
  * Emergency signs in this answer, in plain English.

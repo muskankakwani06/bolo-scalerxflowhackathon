@@ -130,15 +130,15 @@ const FREQUENCY = [
   [/\b(od|once|one time|1 time|daily|once a day)\b/i, 1],
 ];
 const ADVICE = [
-  { match: /heavy|lift|weight/i, hi: "भारी सामान मत उठाइए।", bho: "भारी सामान मत उठाईं।", or: "ଭାରି ଜିନିଷ ଉଠାନ୍ତୁ ନାହିଁ।", en: "Do not lift heavy things." },
-  { match: /compress|hot water|warm water|sek/i, hi: "गरम पानी से सिकाई कीजिए।", bho: "गरम पानी से सेंकाई करीं।", or: "ଗରମ ପାଣିରେ ସେକ ଦିଅନ୍ତୁ।", en: "Use a hot water compress." },
-  { match: /\bors\b/i, hi: "ORS का घोल पीजिए, जैसे डॉक्टर ने बताया।", bho: "ORS के घोल पीहीं, जइसे डॉक्टर बतवले बाड़ें।", or: "ଡାକ୍ତର କହିଥିବା ଭଳି ORS ଘୋଳ ପିଅନ୍ତୁ।", en: "Drink ORS solution as the doctor said." },
-  { match: /\b(water|fluids?|hydrat\w*)\b/i, hi: "खूब पानी पीजिए।", bho: "खूब पानी पीहीं।", or: "ବହୁତ ପାଣି ପିଅନ୍ତୁ।", en: "Drink plenty of water." },
-  { match: /return|come back|follow|review|persist/i, hi: "ठीक न लगे तो फिर अस्पताल आइए।", bho: "ठीक ना लागे त फेर अस्पताल आईं।", or: "ଭଲ ନ ଲାଗିଲେ ପୁଣି ହସ୍ପିଟାଲ ଆସନ୍ତୁ।", en: "Come back to the hospital if you do not feel better." },
-  { match: /rest/i, hi: "आराम कीजिए।", bho: "आराम करीं।", or: "ବିଶ୍ରାମ ନିଅନ୍ତୁ।", en: "Take rest." },
-  { match: /sugar|sweet/i, hi: "मीठा कम खाइए।", bho: "मीठा कम खाईं।", or: "ମିଠା କମ୍ ଖାଆନ୍ତୁ।", en: "Eat less sweet food." },
-  { match: /salt/i, hi: "नमक कम खाइए।", bho: "नून कम खाईं।", or: "ଲୁଣ କମ୍ ଖାଆନ୍ତୁ।", en: "Eat less salt." },
-  { match: /test|x-?ray|scan|report/i, hi: "डॉक्टर ने जाँच लिखी है, काउंटर पर पूछिए।", bho: "डॉक्टर जाँच लिखले बाड़ें, काउंटर पर पूछीं।", or: "ଡାକ୍ତର ପରୀକ୍ଷା ଲେଖିଛନ୍ତି, କାଉଣ୍ଟରରେ ପଚାରନ୍ତୁ।", en: "The doctor has asked for a test. Ask at the counter." },
+  { match: /heavy|lift|weight/i, hi: "भारी सामान मत उठाइए।", bho: "भारी सामान मत उठाईं।", or: "ଭାରି ଜିନିଷ ଉଠାନ୍ତୁ ନାହିଁ।", bn: "ভারী জিনিস তুলবেন না।", en: "Do not lift heavy things." },
+  { match: /compress|hot water|warm water|sek/i, hi: "गरम पानी से सिकाई कीजिए।", bho: "गरम पानी से सेंकाई करीं।", or: "ଗରମ ପାଣିରେ ସେକ ଦିଅନ୍ତୁ।", bn: "গরম জলের সেঁক দিন।", en: "Use a hot water compress." },
+  { match: /\bors\b/i, hi: "ORS का घोल पीजिए, जैसे डॉक्टर ने बताया।", bho: "ORS के घोल पीहीं, जइसे डॉक्टर बतवले बाड़ें।", or: "ଡାକ୍ତର କହିଥିବା ଭଳି ORS ଘୋଳ ପିଅନ୍ତୁ।", bn: "ডাক্তারের কথামতো ORS জল খান।", en: "Drink ORS solution as the doctor said." },
+  { match: /\b(water|fluids?|hydrat\w*)\b/i, hi: "खूब पानी पीजिए।", bho: "खूब पानी पीहीं।", or: "ବହୁତ ପାଣି ପିଅନ୍ତୁ।", bn: "প্রচুর জল খান।", en: "Drink plenty of water." },
+  { match: /return|come back|follow|review|persist/i, hi: "ठीक न लगे तो फिर अस्पताल आइए।", bho: "ठीक ना लागे त फेर अस्पताल आईं।", or: "ଭଲ ନ ଲାଗିଲେ ପୁଣି ହସ୍ପିଟାଲ ଆସନ୍ତୁ।", bn: "ভালো না লাগলে আবার হাসপাতালে আসুন।", en: "Come back to the hospital if you do not feel better." },
+  { match: /rest/i, hi: "आराम कीजिए।", bho: "आराम करीं।", or: "ବିଶ୍ରାମ ନିଅନ୍ତୁ।", bn: "বিশ্রাম নিন।", en: "Take rest." },
+  { match: /sugar|sweet/i, hi: "मीठा कम खाइए।", bho: "मीठा कम खाईं।", or: "ମିଠା କମ୍ ଖାଆନ୍ତୁ।", bn: "মিষ্টি কম খান।", en: "Eat less sweet food." },
+  { match: /salt/i, hi: "नमक कम खाइए।", bho: "नून कम खाईं।", or: "ଲୁଣ କମ୍ ଖାଆନ୍ତୁ।", bn: "নুন কম খান।", en: "Eat less salt." },
+  { match: /test|x-?ray|scan|report/i, hi: "डॉक्टर ने जाँच लिखी है, काउंटर पर पूछिए।", bho: "डॉक्टर जाँच लिखले बाड़ें, काउंटर पर पूछीं।", or: "ଡାକ୍ତର ପରୀକ୍ଷା ଲେଖିଛନ୍ତି, କାଉଣ୍ଟରରେ ପଚାରନ୍ତୁ।", bn: "ডাক্তার পরীক্ষা লিখেছেন, কাউন্টারে জিজ্ঞেস করুন।", en: "The doctor has asked for a test. Ask at the counter." },
 ];
 
 const hasDose = (line) => /^(tab|cap|syp|inj)\b/i.test(line) || /\d+\s*(mg|ml|mcg|g)\b/i.test(line);

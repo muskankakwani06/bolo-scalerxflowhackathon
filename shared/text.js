@@ -23,13 +23,13 @@ export function tokens(text) {
 }
 
 const YES = ["haan", "haa", "ha", "han", "hanji", "ji", "yes", "yeah", "sahi", "theek", "thik",
-  "हां", "हा", "जी", "सही", "ठीक", "ହଁ", "ହଁ", "ଠିକ୍", "ଠିକ"];
+  "हां", "हा", "जी", "सही", "ठीक", "ହଁ", "ହଁ", "ଠିକ୍", "ଠିକ", "হ্যাঁ", "হ্যা", "হাঁ", "হুম", "ঠিক"];
 const NO = ["na", "nahi", "nahin", "nai", "no", "galat",
-  "ना", "नहीं", "नही", "गलत", "ନା", "ନାହିଁ", "ନାହିଁ", "ଭୁଲ"];
+  "ना", "नहीं", "नही", "गलत", "ନା", "ନାହିଁ", "ନାହିଁ", "ଭୁଲ", "না", "নেই", "নাই", "ভুল"];
 
 /** "I don't know" is not a "no", even though it contains "nahi". */
 const DONT_KNOW = ["pata nahi", "pata nahin", "malum nahi", "maloom nahi", "dont know", "don't know", "not sure",
-  "पता नहीं", "मालूम नहीं", "पता ना", "मालूम ना", "ଜାଣିନି", "ଜାଣେନା"];
+  "पता नहीं", "मालूम नहीं", "पता ना", "मालूम ना", "ଜାଣିନି", "ଜାଣେନା", "জানি না", "জানিনা"];
 
 /**
  * Read a yes/no answer in any supported language.

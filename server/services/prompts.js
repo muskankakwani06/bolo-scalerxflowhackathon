@@ -30,7 +30,7 @@ export const EXTRACTION_SCHEMA = {
     "age", "sex", "pregnant", "otherSymptoms", "phrases", "redFlags"],
   properties: {
     understood: { type: "boolean" },
-    language: { type: "string", enum: ["hi", "bho", "or", "en"] },
+    language: { type: "string", enum: ["hi", "bho", "or", "bn", "en"] },
     complaint: textField,
     duration: textField,
     location: textField,
@@ -56,7 +56,7 @@ export const EXTRACTION_SCHEMA = {
 
 const EXTRACTION_GUIDE = `Fill the JSON from what the patient said.
 - understood: false if the answer is empty, off-topic, or too garbled to use.
-- language: the dominant language of the answer. "hi" for Hindi or Hinglish, "bho" for Bhojpuri, "or" for Odia, "en" for English.
+- language: the dominant language of the answer. "hi" for Hindi or Hinglish, "bho" for Bhojpuri, "or" for Odia, "bn" for Bengali, "en" for English.
 - complaint: the main problem. duration: since when. location: where in the body.
 - meds: medicines the patient takes now. If the name is unclear or only a colour is given, english = "unclear – check with patient: <what they said>".
 - history: past BP, sugar (diabetes), TB or other long illness; english "none reported" if they say no.

@@ -4,6 +4,7 @@
  * keeps the record saved after every step, so a dropped session can resume.
  */
 import { lang } from "../../shared/languages.js";
+import { scriptLanguage } from "../domain/parse.js";
 import { applyExtraction, generateToken, newPatient } from "../domain/patient.js";
 import * as engine from "./engine.js";
 
@@ -37,7 +38,9 @@ export function createIntake(store) {
 
       const ex = await engine.extractAnswer({ slot, question, text, mode, patient });
       applyExtraction(patient, ex);
-      if (slot === "complaint" || !patient.lang) patient.lang = ex.language;
+      // Flow types in the script of the language spoken, so a non-Latin script is certain;
+      // for Devanagari and Latin text the words decide (Hindi vs Bhojpuri vs English).
+      if (slot === "complaint" || !patient.lang) patient.lang = scriptLanguage(text) ?? ex.language;
 
       const understood = Boolean(ex.understood);
       if (understood || lastAttempt) patient.asked[slot] = true;

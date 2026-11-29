@@ -6,7 +6,7 @@
  * so entering the same phone number again resumes the session.
  */
 import { nextSlot } from "/shared/intake.js";
-import { LANGUAGES, lang } from "/shared/languages.js";
+import { LANGUAGES, lang, languageName } from "/shared/languages.js";
 import { parseYesNo } from "/shared/text.js";
 import { api } from "../lib/api.js";
 import { browserSttAvailable, recognizeInto } from "../lib/browser-stt.js";
@@ -53,7 +53,7 @@ async function hear({ yesNo = false, record = false } = {}) {
 
 function updatePatient(patient) {
   session.patient = patient;
-  view.setLanguage(patient.lang && LANGUAGES[patient.lang]?.name);
+  view.setLanguage(languageName(patient.lang));
 }
 
 // ---------- endings ----------
@@ -154,7 +154,7 @@ async function run(phone) {
   const { patient, resumed } = await api.start(phone);
   session = { patient, abort: new AbortController() };
   view.clearTranscript();
-  view.setLanguage(patient.lang && LANGUAGES[patient.lang]?.name);
+  view.setLanguage(languageName(patient.lang));
   view.show("talk");
   await mic.init();
 

@@ -27,6 +27,7 @@ Other commands:
 npm test           # 20 tests: parsing, triage, rules, full HTTP flow
 npm run dev        # restart on file changes
 npm run reset      # wipe runtime data and reload the 3 demo patients
+npm run build:demo # dist/bolo-demo.html: kiosk + doctor in one shareable page (offline rules)
 ```
 
 **Claude (optional).** Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`.
@@ -65,6 +66,7 @@ read-back, corrections, token      ◄─►  /summary, /corrections, /end
 | Case | Behaviour | Code |
 |---|---|---|
 | Code-mixed speech | Detects the dominant language, replies in it (Hinglish → Hindi) | `server/domain/parse.js` `detectLanguage` |
+| Any Indian language | Wispr Flow types in the script of the language spoken, so the script decides: Odia, Bengali → reply in that language; Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi → recognised and shown to the doctor, Bolo replies in Hindi | `parse.js` `scriptLanguage`, `shared/languages.js` |
 | Low confidence | Ask once to repeat, then switch to a yes/no question (voice or keypad 1/2) | `public/js/kiosk/kiosk.js` `ask()` |
 | Silence 6 s | Repeat the question; after 2 tries, save and end politely with a token | `kiosk/listen.js`, `kiosk.js` `endForSilence()` |
 | Session drop | Saved after every answer; same phone number resumes | `server/services/intake.js` `start()` |
@@ -77,7 +79,7 @@ read-back, corrections, token      ◄─►  /summary, /corrections, /end
 ```
 bolo/
 ├── shared/                 Used by both the browser and the server (pure JS, no I/O)
-│   ├── languages.js        Everything Bolo says, in hi / bho / or / en. Add languages here.
+│   ├── languages.js        Everything Bolo says, in hi / bho / or / bn / en. Add languages here.
 │   ├── intake.js           Which questions to ask, in what order, and when to skip one
 │   └── text.js             normalize(), parseYesNo()
 ├── server/
@@ -123,7 +125,7 @@ bolo/
 | I want to… | Edit |
 |---|---|
 | Change what Bolo says | `shared/languages.js` |
-| Add a language | Add a block to `shared/languages.js`, then markers in `parse.js` `detectLanguage` |
+| Add a language | Add a block to `shared/languages.js` (and remove it from `OTHER_LANGUAGES`), glossary variants in `glossary.js`, number/unit words in `parse.js`, yes/no words in `shared/text.js`, and the code to the `language` enum in `prompts.js` |
 | Add a symptom phrase or red flag | `server/domain/glossary.js` (+ a test in `test/triage.test.js`) |
 | Add or reorder a question | `shared/intake.js` + the question text in `languages.js` + a case in `rules.js` |
 | Tune the LLM's behaviour | `server/services/prompts.js` |

@@ -11,12 +11,14 @@ const NUMBER_WORDS = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
   "एक": 1, "दो": 2, "दू": 2, "तीन": 3, "चार": 4, "पांच": 5, "छह": 6, "छै": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10,
   "ଏକ": 1, "ଦୁଇ": 2, "ତିନି": 3, "ଚାରି": 4, "ପାଞ୍ଚ": 5, "ଛଅ": 6, "ସାତ": 7, "ଆଠ": 8, "ନଅ": 9, "ଦଶ": 10,
+  "এক": 1, "দুই": 2, "দু": 2, "তিন": 3, "চার": 4, "পাঁচ": 5, "ছয়": 6, "সাত": 7, "আট": 8, "নয়": 9, "দশ": 10,
 };
 
-/** Convert Devanagari (०-९) and Odia (୦-୯) digits to ASCII. */
+/** Convert Devanagari (०-९), Bengali (০-৯) and Odia (୦-୯) digits to ASCII. */
 function asciiDigits(text) {
   return text
     .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966))
+    .replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x09E6))
     .replace(/[୦-୯]/g, (d) => String(d.charCodeAt(0) - 0x0B66));
 }
 
@@ -30,10 +32,10 @@ function parseNumber(word) {
 // ---------- duration ----------
 
 const UNITS = [
-  { english: "day", words: ["din", "dino", "day", "days", "दिन", "दिनों", "ଦିନ"] },
-  { english: "week", words: ["hafta", "hafte", "hafton", "week", "weeks", "हफ्ता", "हफ्ते", "हफ्तों", "सप्ताह", "ସପ୍ତାହ"] },
-  { english: "month", words: ["mahina", "mahine", "month", "months", "महीना", "महीने", "महिना", "ମାସ"] },
-  { english: "year", words: ["saal", "sal", "year", "years", "साल", "बरिस", "वर्ष", "ବର୍ଷ"] },
+  { english: "day", words: ["din", "dino", "day", "days", "दिन", "दिनों", "ଦିନ", "দিন", "দিনের"] },
+  { english: "week", words: ["hafta", "hafte", "hafton", "week", "weeks", "हफ्ता", "हफ्ते", "हफ्तों", "सप्ताह", "ସପ୍ତାହ", "সপ্তাহ", "সপ্তাহের", "হপ্তা"] },
+  { english: "month", words: ["mahina", "mahine", "month", "months", "महीना", "महीने", "महिना", "ମାସ", "মাস", "মাসের"] },
+  { english: "year", words: ["saal", "sal", "year", "years", "साल", "बरिस", "वर्ष", "ବର୍ଷ", "বছর"] },
 ];
 
 /**
@@ -48,7 +50,7 @@ export function parseDuration(text) {
     const n = parseNumber(words[i - 1]) ?? 1;
     return { original: String(text).trim(), english: `${n} ${unit.english}${n === 1 ? "" : "s"}` };
   }
-  if (/\b(kal|yesterday)\b|कल|ଗତକାଲି/.test(normalize(text))) {
+  if (/\b(kal|yesterday)\b|कल|ଗତକାଲି|গতকাল/.test(normalize(text))) {
     return { original: String(text).trim(), english: "1 day" };
   }
   return null;
@@ -65,8 +67,8 @@ export function parseAge(text) {
   return null;
 }
 
-const FEMALE = ["aurat", "mahila", "female", "woman", "ladki", "stree", "औरत", "महिला", "मेहरारू", "लड़की", "लडकी", "स्त्री", "ମହିଳା", "ସ୍ତ୍ରୀ", "ଝିଅ"];
-const MALE = ["aadmi", "admi", "purush", "mard", "male", "man", "ladka", "आदमी", "पुरुष", "मरद", "मर्द", "लड़का", "लडका", "ପୁରୁଷ", "ପୁଅ"];
+const FEMALE = ["aurat", "mahila", "female", "woman", "ladki", "stree", "औरत", "महिला", "मेहरारू", "लड़की", "लडकी", "स्त्री", "ମହିଳା", "ସ୍ତ୍ରୀ", "ଝିଅ", "মহিলা", "মেয়ে", "নারী"];
+const MALE = ["aadmi", "admi", "purush", "mard", "male", "man", "ladka", "आदमी", "पुरुष", "मरद", "मर्द", "लड़का", "लडका", "ପୁରୁଷ", "ପୁଅ", "পুরুষ", "ছেলে"];
 
 export function parseSex(text) {
   const words = new Set(tokens(text));
@@ -78,10 +80,10 @@ export function parseSex(text) {
 // ---------- past illness ----------
 
 const CONDITIONS = [
-  { english: "Hypertension (BP)", variants: ["bp", "blood pressure", "बीपी", "ब्लड प्रेशर", "ବିପି", "ରକ୍ତଚାପ"] },
-  { english: "Diabetes (sugar)", variants: ["sugar", "shugar", "diabetes", "शुगर", "सुगर", "मधुमेह", "ସୁଗାର", "ମଧୁମେହ"] },
-  { english: "TB", variants: ["tb", "t b", "टीबी", "ଟିବି", "यक्ष्मा"] },
-  { english: "Asthma", variants: ["asthma", "dama", "दमा", "ଆଜମା"] },
+  { english: "Hypertension (BP)", variants: ["bp", "blood pressure", "बीपी", "ब्लड प्रेशर", "ବିପି", "ରକ୍ତଚାପ", "প্রেশার", "প্রেসার", "ব্লাড প্রেশার", "বিপি"] },
+  { english: "Diabetes (sugar)", variants: ["sugar", "shugar", "diabetes", "शुगर", "सुगर", "मधुमेह", "ସୁଗାର", "ମଧୁମେହ", "সুগার", "ডায়াবেটিস"] },
+  { english: "TB", variants: ["tb", "t b", "टीबी", "ଟିବି", "यक्ष्मा", "টিবি", "যক্ষ্মা"] },
+  { english: "Asthma", variants: ["asthma", "dama", "दमा", "ଆଜମା", "হাঁপানি"] },
 ];
 
 /** Conditions named in the text, as plain English. */
@@ -98,13 +100,34 @@ const BHOJPURI_MARKERS = ["बा", "बानी", "बाटे", "हमा�
   "hamar", "hamra", "bani", "baate", "bate", "raua", "bhail", "gail", "ba"];
 const HINDI_ROMAN_MARKERS = ["hai", "hain", "mein", "mujhe", "mera", "meri", "nahi", "dard", "bukhar", "se", "ko", "kamar", "pet", "ho", "raha", "rahi"];
 
+/** Unicode blocks of Indian scripts. Wispr Flow types in the script of the language spoken. */
+const SCRIPTS = [
+  { code: "or", range: /[\u0B00-\u0B7F]/ },
+  { code: "bn", range: /[\u0980-\u09FF]/ },
+  { code: "ta", range: /[\u0B80-\u0BFF]/ },
+  { code: "te", range: /[\u0C00-\u0C7F]/ },
+  { code: "kn", range: /[\u0C80-\u0CFF]/ },
+  { code: "ml", range: /[\u0D00-\u0D7F]/ },
+  { code: "gu", range: /[\u0A80-\u0AFF]/ },
+  { code: "pa", range: /[\u0A00-\u0A7F]/ },
+];
+
 /**
- * Dominant language of a transcript: "or", "bho", "hi" or "en".
+ * The language a script makes certain (e.g. Bengali script -> "bn"), or null
+ * for Devanagari and Latin text, where the words decide (Hindi, Bhojpuri, English).
+ */
+export function scriptLanguage(text) {
+  return SCRIPTS.find((script) => script.range.test(String(text)))?.code ?? null;
+}
+
+/**
+ * Dominant language of a transcript, e.g. "or", "bn", "bho", "hi" or "en".
  * Hinglish counts as "hi" so Bolo replies in Hindi.
  */
 export function detectLanguage(text) {
   const s = String(text);
-  if (/[଀-୿]/.test(s)) return "or";
+  const byScript = scriptLanguage(s);
+  if (byScript) return byScript;
   const words = tokens(s);
   const bhojpuri = words.filter((w) => BHOJPURI_MARKERS.includes(w)).length;
   if (/[ऀ-ॿ]/.test(s)) return bhojpuri > 0 ? "bho" : "hi";
