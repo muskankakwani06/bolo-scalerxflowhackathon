@@ -18,6 +18,10 @@
   </header>
 
   <main class="kiosk">
+    <div id="mode" class="mode" role="group" aria-label="How the patient answers">
+      <button class="mode-btn" data-mode="handsfree" aria-pressed="true">🎧 Hands-free conversation</button>
+      <button class="mode-btn" data-mode="flow" aria-pressed="false">⌨ Wispr Flow / typing</button>
+    </div>
     <!-- 1. Start: phone number (optional) -->
     <section id="screen-start" class="screen start">
       <h1>बोलो</h1>
@@ -48,9 +52,9 @@
         <textarea id="answer" rows="3" placeholder="Hold Caps Lock and speak…"></textarea>
       </label>
       <div class="answer-tools">
-        <span class="hint"><span class="flow-hint">🎙 Wispr Flow</span> hold <kbd>Caps Lock</kbd>, speak, release. Sends after a short pause.</span>
-        <button id="browser-mic" class="btn" title="Backup if Wispr Flow is not installed">🎤 Browser mic</button>
-        <button id="send" class="btn btn-primary">Send ↵</button>
+        <span id="hint-handsfree" class="hint"><span class="flow-hint">🎧 Hands-free</span> just talk. Bolo answers when you pause. Say a language name (“Bangla”, “Odia”) to switch.</span>
+        <span id="hint-flow" class="hint" hidden><span class="flow-hint">🎙 Wispr Flow</span> hold <kbd>Caps Lock</kbd>, speak, release. Sends after a short pause.</span>
+        <button id="send" class="btn">Send ↵</button>
       </div>
       <div id="yesno" class="yesno" hidden>
         <button id="yes" class="btn btn-yes">1 · हाँ</button>

@@ -5,7 +5,7 @@
  * {
  *   id, token, phone, createdAt, updatedAt,
  *   status: "in_progress" | "waiting" | "red" | "seen",
- *   lang: "hi" | "bho" | "or" | "en",
+ *   lang: "hi" | "bho" | "or" | "bn" | "en" (or another detected code), langLocked,
  *   age, sex: "male" | "female",
  *   complaint, duration, location, meds, history: { original, english },
  *   fever, pregnant: true | false,
@@ -31,6 +31,7 @@ export function newPatient(phone) {
     updatedAt: now,
     status: "in_progress",
     lang: null,
+    langLocked: false, // the patient named their language; don't re-detect it
     age: null,
     sex: null,
     complaint: null,
@@ -90,6 +91,19 @@ export function applyExtraction(patient, ex, { overwrite = false } = {}) {
 
 function unique(list) {
   return [...new Set(list.map((s) => s.trim()).filter(Boolean))];
+}
+
+/**
+ * Forget the intake answers (not the transcript or red flags) so the questions are
+ * asked again. Used when the patient names their language: earlier answers were heard
+ * in the wrong language and can't be trusted.
+ */
+export function restartIntake(patient) {
+  for (const key of ["complaint", "duration", "location", "fever", "meds", "history", "pregnant", "age", "sex"]) patient[key] = null;
+  patient.otherSymptoms = [];
+  patient.phrases = [];
+  patient.asked = {};
+  return patient;
 }
 
 /** A 4-digit token not used by anyone in `existing`. */

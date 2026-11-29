@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { lang, languageName } from "../shared/languages.js";
 import { parseYesNo } from "../shared/text.js";
-import { detectLanguage, parseAge, parseConditions, parseDuration, parseSex, scriptLanguage } from "../server/domain/parse.js";
+import { detectLanguage, parseAge, parseConditions, parseDuration, parseLanguageRequest, parseSex, scriptLanguage } from "../server/domain/parse.js";
 import { findRedFlags } from "../server/domain/triage.js";
 import * as rules from "../server/services/rules.js";
 
@@ -46,4 +46,12 @@ test("a Bengali complaint and prescription", () => {
   assert.equal(ex.location.english, "abdomen"); // "পেটে" = in the stomach
   const text = rules.explain("Paracetamol 500 mg twice a day after food for 3 days.\nDrink plenty of water.", "bn");
   assert.equal(text, "ওষুধ 1 (Paracetamol): দিনে দুই বার, খাওয়ার পরে, 3 দিন। প্রচুর জল খান।");
+});
+
+test("the patient can name their language", () => {
+  assert.equal(parseLanguageRequest("बांग्ला"), "bn");
+  assert.equal(parseLanguageRequest("Odia mein bolo"), "or");
+  assert.equal(parseLanguageRequest("भोजपुरी"), "bho");
+  assert.equal(parseLanguageRequest("mujhe hindi mein samajh nahi aata, pet mein dard hai"), null); // a description, not a request
+  assert.equal(parseLanguageRequest("pet mein dard"), null);
 });

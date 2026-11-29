@@ -4,8 +4,8 @@
  * keeps the record saved after every step, so a dropped session can resume.
  */
 import { lang } from "../../shared/languages.js";
-import { scriptLanguage } from "../domain/parse.js";
-import { applyExtraction, generateToken, newPatient } from "../domain/patient.js";
+import { parseLanguageRequest, scriptLanguage } from "../domain/parse.js";
+import { applyExtraction, generateToken, newPatient, restartIntake } from "../domain/patient.js";
 import * as engine from "./engine.js";
 
 export function createIntake(store) {
@@ -36,11 +36,21 @@ export function createIntake(store) {
       log(patient, "bolo", question);
       log(patient, "patient", text);
 
+      // "Bangla" / "Odia mein bolo": switch language; the kiosk asks the same question again.
+      const requested = parseLanguageRequest(text);
+      if (requested) {
+        // Answers so far were heard in another language: start the questions again.
+        if (requested !== patient.lang && Object.keys(patient.asked).length) restartIntake(patient);
+        patient.lang = requested;
+        patient.langLocked = true;
+        return { patient: store.save(patient), understood: false, emergency: false, languageChanged: true };
+      }
+
       const ex = await engine.extractAnswer({ slot, question, text, mode, patient });
       applyExtraction(patient, ex);
       // Flow types in the script of the language spoken, so a non-Latin script is certain;
       // for Devanagari and Latin text the words decide (Hindi vs Bhojpuri vs English).
-      if (slot === "complaint" || !patient.lang) patient.lang = scriptLanguage(text) ?? ex.language;
+      if (!patient.langLocked && (slot === "complaint" || !patient.lang)) patient.lang = scriptLanguage(text) ?? ex.language;
 
       const understood = Boolean(ex.understood);
       if (understood || lastAttempt) patient.asked[slot] = true;

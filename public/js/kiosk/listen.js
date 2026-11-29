@@ -1,14 +1,16 @@
 /**
- * Waiting for one answer from the patient.
- *
- * Wispr Flow types the patient's words into the answer box. We treat the
- * answer as finished when:
+ * Waiting for one answer from the patient. Two ways in, both always on:
+ *  - Hands-free (`handsFree` given): the browser listens and streams the words
+ *    into the answer box as subtitles; a pause ends the turn. Like a phone call.
+ *  - Typing / Wispr Flow: text typed into the answer box. The answer is finished when:
  *   - Flow (or anyone) stops typing for SUBMIT_AFTER_TYPING_MS, or
  *   - Enter / the Send button is pressed, or
  *   - in yes/no mode, 1 or 2 is pressed (keypad) or a yes/no button is tapped.
  * Silence: if the mic hears no voice and nothing is typed for SILENCE_MS,
  * we resolve { silent: true } and the kiosk repeats the question.
  */
+import { listenOnce } from "../lib/browser-stt.js";
+
 export const SUBMIT_AFTER_TYPING_MS = 1800;
 export const SILENCE_MS = 6000;
 const NO_MIC_SILENCE_MS = 25000; // without a mic we can't hear talking, so wait longer
@@ -17,8 +19,11 @@ const VOICE_LEVEL = 0.04;
 /** Thrown when the session is cut off (the "Simulate drop" button). */
 export class SessionAborted extends Error {}
 
-/** Resolves to { text, audio } or { silent: true }. */
-export function listen({ input, mic, yesNo = false, record = false, signal, onLevel }) {
+/**
+ * Resolves to { text, audio } or { silent: true }.
+ * handsFree: { tag, endPauseMs, onUnavailable } to listen without any key or button.
+ */
+export function listen({ input, mic, yesNo = false, record = false, signal, onLevel, handsFree = null }) {
   return new Promise((resolve, reject) => {
     input.value = "";
     input.focus();
@@ -37,6 +42,19 @@ export function listen({ input, mic, yesNo = false, record = false, signal, onLe
       resolve({ ...result, audio });
     };
     const submit = () => input.value.trim() && finish({ text: input.value.trim() });
+
+    // Hands-free: words stream into the box as subtitles (setting .value fires no input event).
+    const stt = handsFree && listenOnce({
+      tag: handsFree.tag,
+      endPauseMs: handsFree.endPauseMs,
+      noSpeechMs: SILENCE_MS,
+      onInterim: (text) => (input.value = text),
+    });
+    stt?.result.then((r) => {
+      if (r.text) finish({ text: r.text });
+      else if (r.silent) finish({ silent: true });
+      else if (r.unavailable) handsFree.onUnavailable?.(r.error);
+    });
 
     const onInput = () => {
       lastActivity = Date.now();
@@ -65,10 +83,12 @@ export function listen({ input, mic, yesNo = false, record = false, signal, onLe
       const level = mic.level();
       onLevel?.(level);
       if (level > VOICE_LEVEL) lastActivity = Date.now();
-      if (!input.value.trim() && Date.now() - lastActivity > silenceLimit) finish({ silent: true });
+      // (In hands-free mode, speech recognition decides silence instead.)
+      if (!stt && !input.value.trim() && Date.now() - lastActivity > silenceLimit) finish({ silent: true });
     }, 150);
 
     function cleanup() {
+      stt?.abort();
       clearTimeout(typingTimer);
       clearInterval(poll);
       onLevel?.(0);

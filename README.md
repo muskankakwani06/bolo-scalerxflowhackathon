@@ -37,6 +37,20 @@ shows which one is running. If Claude fails mid-demo, Bolo falls back to rules a
 **Browser:** use Chrome. It's needed for the mic, the Hindi voice and the backup browser speech-to-text.
 On first use, allow microphone access.
 
+## Two ways for the patient to talk
+
+The kiosk has a switch at the top:
+
+| Mode | How it feels | Uses |
+|---|---|---|
+| **🎧 Hands-free conversation** (default) | Like a phone call: Bolo speaks, the mic opens by itself, words appear as subtitles, Bolo answers when the patient pauses. No keys, no buttons. | Chrome's built-in speech recognition |
+| **⌨ Wispr Flow / typing** | Hold Caps Lock, speak, release; Bolo answers after a short pause. | Wispr Flow (types in the script of the language spoken) |
+
+Speech recognition must be told the language in advance, so hands-free starts in Hindi. If Bolo can't
+understand the first answer, it asks *"आप कौन सी भाषा बोलते हैं?"*; the patient can also say a language
+name (“Bangla”, “Odia”) at any time, and Bolo starts the questions again in that language.
+The doctor dictates prescriptions with Wispr Flow in both modes.
+
 ## Wispr Flow setup (do this before the demo)
 
 1. **Dictionary:** add medicine names (Paracetamol, Amoxicillin, Metformin, Pantoprazole, Cetirizine)

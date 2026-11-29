@@ -6,10 +6,10 @@
  * so entering the same phone number again resumes the session.
  */
 import { nextSlot } from "/shared/intake.js";
-import { LANGUAGES, lang, languageName } from "/shared/languages.js";
+import { ASK_LANGUAGE, LANGUAGES, lang, languageName, speechTag } from "/shared/languages.js";
 import { parseYesNo } from "/shared/text.js";
 import { api } from "../lib/api.js";
-import { browserSttAvailable, recognizeInto } from "../lib/browser-stt.js";
+import { handsFreeAvailable } from "../lib/browser-stt.js";
 import { $, showEngineBadge, toast } from "../lib/dom.js";
 import { Mic } from "../lib/mic.js";
 import { speak, stopSpeaking } from "../lib/speech.js";
@@ -18,6 +18,31 @@ import * as view from "./view.js";
 
 const mic = new Mic();
 let session = null; // { patient, abort: AbortController }
+
+// Input mode: "handsfree" (talk like a phone call) or "flow" (Wispr Flow / typing).
+const MODE_KEY = "bolo-input-mode";
+let mode = readMode();
+
+function readMode() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(MODE_KEY);
+  } catch {
+    /* storage blocked: use the default */
+  }
+  if (saved === "flow" || !handsFreeAvailable) return "flow";
+  return "handsfree";
+}
+
+function setMode(next) {
+  mode = next === "handsfree" && handsFreeAvailable ? "handsfree" : "flow";
+  try {
+    localStorage.setItem(MODE_KEY, mode);
+  } catch {
+    /* fine: mode just won't be remembered */
+  }
+  view.setMode(mode, handsFreeAvailable);
+}
 
 /** Ends the conversation early (silence, emergency); not an error. */
 class ConversationOver extends Error {}
@@ -44,7 +69,15 @@ async function say(text, langCode = session.patient.lang) {
 async function hear({ yesNo = false, record = false } = {}) {
   view.setYesNo(yesNo);
   view.setStatus("listening");
-  const answer = await listen({ input: view.answerBox(), mic, yesNo, record, signal: session.abort.signal, onLevel: view.setLevel });
+  const handsFree = mode === "handsfree" && {
+    tag: speechTag(session.patient.lang),
+    endPauseMs: record ? 2200 : 1400, // allow longer pauses while describing the problem
+    onUnavailable: (error) => {
+      setMode("flow");
+      toast(`Hands-free listening unavailable (${error}). Switched to Wispr Flow / typing.`, 5000);
+    },
+  };
+  const answer = await listen({ input: view.answerBox(), mic, yesNo, record, signal: session.abort.signal, onLevel: view.setLevel, handsFree });
   view.setYesNo(false);
   if (answer.text) view.addTranscript("patient", answer.text);
   view.setStatus("thinking");
@@ -82,16 +115,19 @@ async function emergency() {
  * then fall back to a yes/no question (voice, or keypad 1/2).
  */
 async function ask(slot) {
-  // The first question is asked before we know the language, so in Hindi.
-  const langCode = session.patient.lang ?? "hi";
-  const question = lang(langCode).questions[slot];
   let yesNoMode = false;
   let unclearCount = 0;
   let silentCount = 0;
+  let askQuestion = true; // false right after Bolo asked "which language?"
 
   for (;;) {
+    // Recomputed every time: the language can change mid-question ("Bangla").
+    // Before we know it, Bolo speaks Hindi.
+    const langCode = session.patient.lang ?? "hi";
+    const question = lang(langCode).questions[slot];
     const text = yesNoMode ? `${question.yesNo} ${lang(langCode).yesNoHint}` : question.open;
-    await say(text, langCode);
+    if (askQuestion) await say(text, langCode);
+    askQuestion = true;
     const answer = await hear({ yesNo: yesNoMode, record: slot === "complaint" });
 
     if (answer.silent) {
@@ -107,10 +143,20 @@ async function ask(slot) {
     updatePatient(result.patient);
     if (answer.audio) api.uploadAudio(session.patient.id, answer.audio).catch(() => toast("Could not save the recording"));
     if (result.emergency) await emergency();
+    // The patient named their language. The server may have restarted the questions,
+    // so go back to the main loop, which asks the next open question in the new language.
+    if (result.languageChanged) return;
     if (result.understood || lastAttempt) return;
 
-    if (++unclearCount === 1) await say(lang(langCode).lowConfidence, langCode);
-    else yesNoMode = true;
+    if (++unclearCount === 1) {
+      if (slot === "complaint" && !session.patient.langLocked) {
+        // Maybe we're listening in the wrong language: ask which one, then listen.
+        await say(ASK_LANGUAGE, "hi");
+        askQuestion = false;
+      } else {
+        await say(lang(session.patient.lang).lowConfidence);
+      }
+    } else yesNoMode = true;
   }
 }
 
@@ -199,9 +245,10 @@ function wireTalkScreen() {
     stopSpeaking();
     session?.abort.abort();
   });
-  const browserMic = $("#browser-mic");
-  browserMic.hidden = !browserSttAvailable;
-  browserMic.addEventListener("click", () => recognizeInto(view.answerBox(), strings().tts));
+  $("#mode").addEventListener("click", (e) => {
+    const next = e.target.closest("[data-mode]")?.dataset.mode;
+    if (next) setMode(next);
+  });
 }
 
 function wireTokenScreen() {
@@ -223,5 +270,6 @@ function wireTokenScreen() {
 wireStartScreen();
 wireTalkScreen();
 wireTokenScreen();
+setMode(mode);
 showEngineBadge($("#engine"), api);
 view.show("start");

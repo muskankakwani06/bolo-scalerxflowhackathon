@@ -15,17 +15,32 @@ export function setBoloLine(text) {
   $("#bolo-line").textContent = text;
 }
 
+let inputMode = "flow";
+
 const STATUS_TEXT = {
   speaking: "Bolo is speaking…",
-  listening: "Listening: hold Caps Lock and speak (Wispr Flow)",
+  listening: { handsfree: "Listening… just speak", flow: "Listening: hold Caps Lock and speak (Wispr Flow)" },
   thinking: "Understanding…",
   idle: "",
 };
 
+/** Show which input mode is on, and its hint. */
+export function setMode(mode, handsFreeAvailable) {
+  inputMode = mode;
+  for (const button of document.querySelectorAll("#mode [data-mode]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+    if (button.dataset.mode === "handsfree") button.disabled = !handsFreeAvailable;
+  }
+  $("#hint-handsfree").hidden = mode !== "handsfree";
+  $("#hint-flow").hidden = mode !== "flow";
+  $("#answer").placeholder = mode === "handsfree" ? "Your words will appear here as you speak…" : "Hold Caps Lock and speak…";
+}
+
 export function setStatus(state) {
   const el = $("#status");
   el.dataset.state = state;
-  $("#status-text").textContent = STATUS_TEXT[state] ?? "";
+  const text = STATUS_TEXT[state] ?? "";
+  $("#status-text").textContent = typeof text === "string" ? text : text[inputMode];
   answerBox().disabled = state !== "listening";
   if (state === "listening") answerBox().focus();
 }

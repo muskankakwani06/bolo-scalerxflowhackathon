@@ -47,8 +47,11 @@ export function parseDuration(text) {
   for (let i = 0; i < words.length; i++) {
     const unit = UNITS.find((u) => u.words.includes(words[i]));
     if (!unit) continue;
-    const n = parseNumber(words[i - 1]) ?? 1;
-    return { original: String(text).trim(), english: `${n} ${unit.english}${n === 1 ? "" : "s"}` };
+    const n = parseNumber(words[i - 1]);
+    const count = n ?? 1;
+    // Keep just the patient's words for the time ("तीन दिन"), not the whole sentence.
+    const original = n == null ? words[i] : `${words[i - 1]} ${words[i]}`;
+    return { original, english: `${count} ${unit.english}${count === 1 ? "" : "s"}` };
   }
   if (/\b(kal|yesterday)\b|कल|ଗତକାଲି|গতকাল/.test(normalize(text))) {
     return { original: String(text).trim(), english: "1 day" };
@@ -134,4 +137,33 @@ export function detectLanguage(text) {
   if (bhojpuri > 0) return "bho";
   if (words.some((w) => HINDI_ROMAN_MARKERS.includes(w))) return "hi";
   return "en";
+}
+
+// ---------- "Bangla mein baat karo": the patient names a language ----------
+
+const LANGUAGE_NAMES = {
+  hi: ["hindi", "हिंदी", "हिन्दी"],
+  bho: ["bhojpuri", "भोजपुरी"],
+  bn: ["bangla", "bengali", "bangali", "बांग्ला", "बंगाली", "बंगला", "বাংলা", "বাঙালি"],
+  or: ["odia", "oriya", "ओड़िया", "उड़िया", "ओडिया", "ଓଡ଼ିଆ", "ଓଡିଆ"],
+  en: ["english", "अंग्रेजी", "इंग्लिश"],
+  ta: ["tamil", "तमिल", "தமிழ்"],
+  te: ["telugu", "तेलुगु", "తెలుగు"],
+  kn: ["kannada", "कन्नड़", "ಕನ್ನಡ"],
+  ml: ["malayalam", "मलयालम", "മലയാളം"],
+  gu: ["gujarati", "गुजराती", "ગુજરાતી"],
+  pa: ["punjabi", "पंजाबी", "ਪੰਜਾਬੀ"],
+};
+
+/**
+ * If a short answer names a language ("Bangla", "Odia mein bolo"), its code; otherwise null.
+ * Long answers are descriptions of the problem, not language requests.
+ */
+export function parseLanguageRequest(text) {
+  const words = tokens(text);
+  if (!words.length || words.length > 4) return null;
+  for (const [code, names] of Object.entries(LANGUAGE_NAMES)) {
+    if (names.some((name) => words.includes(normalize(name)))) return code;
+  }
+  return null;
 }

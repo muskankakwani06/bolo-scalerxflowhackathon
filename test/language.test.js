@@ -20,6 +20,7 @@ test("yes/no in every language, negation wins, keypad digits only when bare", ()
 
 test("durations in Hinglish, Hindi, Bhojpuri and Odia", () => {
   assert.equal(parseDuration("do hafte se")?.english, "2 weeks");
+  assert.equal(parseDuration("mujhe do hafte se dard hai")?.original, "do hafte"); // just the time, for the read-back
   assert.equal(parseDuration("पाँच दिन से")?.english, "5 days");
   assert.equal(parseDuration("3 mahine")?.english, "3 months");
   assert.equal(parseDuration("ଦୁଇ ସପ୍ତାହ ହେଲା")?.english, "2 weeks");

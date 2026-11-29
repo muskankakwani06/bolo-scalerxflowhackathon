@@ -227,6 +227,12 @@ export const LANGUAGES = {
   },
 };
 
+/**
+ * Asked when Bolo can't understand the first answer: speech recognition must be
+ * told the language in advance, so the patient can simply say its name.
+ */
+export const ASK_LANGUAGE = "माफ़ कीजिए, मैं समझ नहीं पाया। आप कौन सी भाषा बोलते हैं? हिंदी, भोजपुरी, बांग्ला, ओड़िया, या कोई और?";
+
 /** Recognised from their script but without Bolo strings yet: Bolo replies in Hindi. */
 export const OTHER_LANGUAGES = { ta: "Tamil", te: "Telugu", kn: "Kannada", ml: "Malayalam", gu: "Gujarati", pa: "Punjabi" };
 
@@ -240,4 +246,11 @@ export function languageName(code) {
 /** Strings for a language, falling back to Hindi for unknown codes. */
 export function lang(code) {
   return LANGUAGES[code] ?? LANGUAGES[DEFAULT_LANGUAGE];
+}
+
+/** Speech-recognition language tag for listening to this patient (Bhojpuri is heard as Hindi). */
+export function speechTag(code) {
+  if (LANGUAGES[code]) return LANGUAGES[code].tts;
+  if (OTHER_LANGUAGES[code]) return `${code}-IN`;
+  return LANGUAGES[DEFAULT_LANGUAGE].tts;
 }
