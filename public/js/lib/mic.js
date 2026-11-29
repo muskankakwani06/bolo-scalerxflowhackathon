@@ -15,7 +15,9 @@ export class Mic {
   async init() {
     if (this.ok) return true;
     try {
-      this.#stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // Some sandboxes never answer the permission request; give up after a few seconds.
+      const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("mic timeout")), 4000));
+      this.#stream = await Promise.race([navigator.mediaDevices.getUserMedia({ audio: true }), timeout]);
       const ctx = new AudioContext();
       this.#analyser = ctx.createAnalyser();
       this.#analyser.fftSize = 512;

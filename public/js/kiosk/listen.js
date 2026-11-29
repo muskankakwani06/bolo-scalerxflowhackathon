@@ -11,7 +11,7 @@
  */
 export const SUBMIT_AFTER_TYPING_MS = 1800;
 export const SILENCE_MS = 6000;
-const NO_MIC_SILENCE_MS = 15000; // without a mic we can't hear talking, so wait longer
+const NO_MIC_SILENCE_MS = 25000; // without a mic we can't hear talking, so wait longer
 const VOICE_LEVEL = 0.04;
 
 /** Thrown when the session is cut off (the "Simulate drop" button). */
@@ -47,7 +47,7 @@ export function listen({ input, mic, yesNo = false, record = false, signal, onLe
       if (e.key === "Enter" && !e.shiftKey && document.activeElement === input) {
         e.preventDefault();
         submit();
-      } else if (yesNo && (e.key === "1" || e.key === "2") && !input.value.trim()) {
+      } else if (yesNo && (e.key === "1" || e.key === "2") && !input.value.trim() && !isOtherTextBox(e.target, input)) {
         e.preventDefault();
         finish({ text: e.key });
       }
@@ -83,6 +83,10 @@ export function listen({ input, mic, yesNo = false, record = false, signal, onLe
     document.addEventListener("bolo:answer", onButton);
     signal?.addEventListener("abort", onAbort);
   });
+}
+
+function isOtherTextBox(target, input) {
+  return target !== input && Boolean(target?.closest?.("input, textarea"));
 }
 
 /** Used by buttons: finish the current answer with `text` (or with what is typed). */

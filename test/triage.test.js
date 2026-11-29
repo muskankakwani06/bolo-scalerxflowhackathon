@@ -52,6 +52,11 @@ test("prescription explanation in Hindi has no guesswork", () => {
   assert.match(text, /^दवाई 1 \(Paracetamol\): दिन में तीन बार/);
 });
 
+test("ORS is its own advice, not 'drink water'", () => {
+  const text = rules.explain("ORS after every loose motion.\nDrink plenty of water.", "hi");
+  assert.equal(text, "ORS का घोल पीजिए, जैसे डॉक्टर ने बताया। खूब पानी पीजिए।");
+});
+
 test("advice with a frequency is not mistaken for a medicine", () => {
   const text = rules.explain("Hot water compress twice daily.", "hi");
   assert.equal(text, "गरम पानी से सिकाई कीजिए।");

@@ -44,6 +44,7 @@ function speakChunk(text, voice, rate) {
     u.rate = rate;
     u.onend = u.onerror = () => resolve();
     synth.speak(u);
+    setTimeout(resolve, estimateMs(text) + 4000); // safety net if "end" never fires
   });
 }
 

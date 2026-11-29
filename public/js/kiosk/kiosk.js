@@ -210,7 +210,7 @@ function wireTokenScreen() {
     speak(strings().token(session.patient.token), strings().tts);
   };
   $("#repeat").addEventListener("click", repeat);
-  document.addEventListener("keydown", (e) => e.key === "1" && repeat());
+  document.addEventListener("keydown", (e) => e.key === "1" && !e.target.closest?.("input, textarea") && repeat());
   for (const id of ["#next", "#next-emergency"]) {
     $(id).addEventListener("click", () => {
       stopSpeaking();

@@ -132,7 +132,8 @@ const FREQUENCY = [
 const ADVICE = [
   { match: /heavy|lift|weight/i, hi: "भारी सामान मत उठाइए।", bho: "भारी सामान मत उठाईं।", or: "ଭାରି ଜିନିଷ ଉଠାନ୍ତୁ ନାହିଁ।", en: "Do not lift heavy things." },
   { match: /compress|hot water|warm water|sek/i, hi: "गरम पानी से सिकाई कीजिए।", bho: "गरम पानी से सेंकाई करीं।", or: "ଗରମ ପାଣିରେ ସେକ ଦିଅନ୍ତୁ।", en: "Use a hot water compress." },
-  { match: /water|fluid|hydrat|ors/i, hi: "खूब पानी पीजिए।", bho: "खूब पानी पीहीं।", or: "ବହୁତ ପାଣି ପିଅନ୍ତୁ।", en: "Drink plenty of water." },
+  { match: /\bors\b/i, hi: "ORS का घोल पीजिए, जैसे डॉक्टर ने बताया।", bho: "ORS के घोल पीहीं, जइसे डॉक्टर बतवले बाड़ें।", or: "ଡାକ୍ତର କହିଥିବା ଭଳି ORS ଘୋଳ ପିଅନ୍ତୁ।", en: "Drink ORS solution as the doctor said." },
+  { match: /\b(water|fluids?|hydrat\w*)\b/i, hi: "खूब पानी पीजिए।", bho: "खूब पानी पीहीं।", or: "ବହୁତ ପାଣି ପିଅନ୍ତୁ।", en: "Drink plenty of water." },
   { match: /return|come back|follow|review|persist/i, hi: "ठीक न लगे तो फिर अस्पताल आइए।", bho: "ठीक ना लागे त फेर अस्पताल आईं।", or: "ଭଲ ନ ଲାଗିଲେ ପୁଣି ହସ୍ପିଟାଲ ଆସନ୍ତୁ।", en: "Come back to the hospital if you do not feel better." },
   { match: /rest/i, hi: "आराम कीजिए।", bho: "आराम करीं।", or: "ବିଶ୍ରାମ ନିଅନ୍ତୁ।", en: "Take rest." },
   { match: /sugar|sweet/i, hi: "मीठा कम खाइए।", bho: "मीठा कम खाईं।", or: "ମିଠା କମ୍ ଖାଆନ୍ତୁ।", en: "Eat less sweet food." },
@@ -179,5 +180,5 @@ export function explain(doctorText, langCode) {
       out.push(advice ? advice[code] : L.rx.unclear(line));
     }
   }
-  return out.join(" ");
+  return [...new Set(out)].join(" "); // the same advice said twice is said once
 }
