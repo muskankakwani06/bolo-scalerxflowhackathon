@@ -36,7 +36,8 @@ export function extractAnswer({ slot, text, mode, patient }) {
   ex.otherSymptoms = symptoms.map((m) => m.english);
 
   // Facts patients often volunteer whatever the question was.
-  const duration = parseDuration(raw);
+  // (Not in the age question: "40 saal ki" is an age, not a duration.)
+  const duration = slot === "intake" ? null : parseDuration(raw);
   if (duration) ex.duration = duration;
   if (symptoms.some((m) => m.english === "fever")) ex.fever = yesNo === "no" ? "no" : "yes";
   const conditions = parseConditions(raw);
@@ -135,8 +136,12 @@ const ADVICE = [
   { match: /test|x-?ray|scan|report/i, hi: "डॉक्टर ने जाँच लिखी है, काउंटर पर पूछिए।", bho: "डॉक्टर जाँच लिखले बाड़ें, काउंटर पर पूछीं।", or: "ଡାକ୍ତର ପରୀକ୍ଷା ଲେଖିଛନ୍ତି, କାଉଣ୍ଟରରେ ପଚାରନ୍ତୁ।", en: "The doctor has asked for a test. Ask at the counter." },
 ];
 
+const hasDose = (line) => /^(tab|cap|syp|inj)\b/i.test(line) || /\d+\s*(mg|ml|mcg|g)\b/i.test(line);
+
+/** A medicine line has a dose, or a frequency without being known advice ("compress twice daily" is advice). */
 function isMedicineLine(line) {
-  return /^(tab|cap|syp|inj)\b/i.test(line) || /\d+\s*(mg|ml|mcg|g)\b/i.test(line) || FREQUENCY.some(([re]) => re.test(line));
+  if (hasDose(line)) return true;
+  return FREQUENCY.some(([re]) => re.test(line)) && !ADVICE.some((a) => a.match.test(line));
 }
 
 function medicineName(line) {
@@ -159,13 +164,12 @@ export function explain(doctorText, langCode) {
       const pattern = line.match(/\b(\d)-(\d)-(\d)\b/); // 1-0-1 style
       const perDay = times ?? (pattern ? pattern.slice(1).reduce((s, d) => s + Number(d), 0) : null);
       const days = line.match(/(\d+)\s*(days?|d)\b/i)?.[1] ?? (line.match(/(\d+)\s*weeks?\b/i) ? Number(line.match(/(\d+)\s*weeks?\b/i)[1]) * 7 : null);
-      const parts = [L.rx.medicine(medicineCount, medicineName(line))];
-      parts.push(perDay ? L.rx.perDay(L.rx.times[perDay] ?? perDay) : L.rx.unknownFrequency);
+      const parts = [perDay ? L.rx.perDay(L.rx.times[perDay] ?? perDay) : L.rx.unknownFrequency];
       if (/after (food|meal)|\bpc\b/i.test(line)) parts.push(L.rx.after);
       else if (/before (food|meal)|empty stomach|\bac\b/i.test(line)) parts.push(L.rx.before);
       if (/night|bedtime|\bhs\b/i.test(line)) parts.push(L.rx.night);
       if (days) parts.push(L.rx.days(days));
-      out.push(parts.join(", ") + (code === "en" ? "." : "।"));
+      out.push(`${L.rx.medicine(medicineCount, medicineName(line))} ${parts.join(", ")}${code === "en" ? "." : "।"}`);
     } else {
       const advice = ADVICE.find((a) => a.match.test(line));
       out.push(advice ? advice[code] : L.rx.unclear(line));

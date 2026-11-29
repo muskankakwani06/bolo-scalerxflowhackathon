@@ -13,7 +13,8 @@ test("yes/no in every language, negation wins, keypad digits only when bare", ()
   assert.equal(parseYesNo("1"), "yes");
   assert.equal(parseYesNo("2"), "no");
   assert.equal(parseYesNo("haan 2 din se"), "yes");
-  assert.equal(parseYesNo("pata nahi kya"), "no");
+  assert.equal(parseYesNo("pata nahi"), null);
+  assert.equal(parseYesNo("मालूम नहीं"), null);
   assert.equal(parseYesNo("kamar mein dard"), null);
 });
 

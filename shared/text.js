@@ -27,11 +27,17 @@ const YES = ["haan", "haa", "ha", "han", "hanji", "ji", "yes", "yeah", "sahi", "
 const NO = ["na", "nahi", "nahin", "nai", "no", "galat",
   "ना", "नहीं", "नही", "गलत", "ନା", "ନାହିଁ", "ନାହିଁ", "ଭୁଲ"];
 
+/** "I don't know" is not a "no", even though it contains "nahi". */
+const DONT_KNOW = ["pata nahi", "pata nahin", "malum nahi", "maloom nahi", "dont know", "don't know", "not sure",
+  "पता नहीं", "मालूम नहीं", "पता ना", "मालूम ना", "ଜାଣିନି", "ଜାଣେନା"];
+
 /**
  * Read a yes/no answer in any supported language.
- * Returns "yes", "no" or null. A negation anywhere wins ("sahi nahi hai" is no).
+ * Returns "yes", "no" or null. A negation anywhere wins ("sahi nahi hai" is no),
+ * except "I don't know", which returns null.
  */
 export function parseYesNo(text) {
+  if (DONT_KNOW.some((phrase) => normalize(text).includes(normalize(phrase)))) return null;
   // A bare keypad press: 1 = yes, 2 = no. Digits inside sentences ("2 din se") are not answers.
   const bare = normalize(text);
   if (bare === "1") return "yes";

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolo Kiosk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Sans+Oriya:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">बोलो <small>Kiosk</small></a>
+    <span id="lang-badge" class="badge">Language: detecting…</span>
+    <span id="engine" class="badge">AI…</span>
+    <span class="spacer"></span>
+    <button id="drop" class="btn" hidden title="Simulate the session being cut off">⏏ Simulate drop</button>
+  </header>
+
+  <main class="kiosk">
+    <!-- 1. Start: phone number (optional) -->
+    <section id="screen-start" class="screen start">
+      <h1>बोलो</h1>
+      <p class="hint">अपना मोबाइल नंबर दबाइए (टोकन SMS और दवाई की याद के लिए)<br>Enter your mobile number (optional)</p>
+      <input id="phone" type="tel" class="phone-display" inputmode="numeric" maxlength="10" placeholder="__________" aria-label="Mobile number">
+      <div id="keypad" class="keypad">
+        <button class="btn" data-key="1">1</button><button class="btn" data-key="2">2</button><button class="btn" data-key="3">3</button>
+        <button class="btn" data-key="4">4</button><button class="btn" data-key="5">5</button><button class="btn" data-key="6">6</button>
+        <button class="btn" data-key="7">7</button><button class="btn" data-key="8">8</button><button class="btn" data-key="9">9</button>
+        <span></span><button class="btn" data-key="0">0</button><button class="btn" data-key="back" aria-label="Delete">⌫</button>
+      </div>
+      <button id="start" class="btn btn-primary btn-xl">🎙 शुरू करें · Start</button>
+      <button id="skip" class="btn btn-ghost">Start without a number</button>
+    </section>
+
+    <!-- 2. Talk: Bolo speaks, Wispr Flow types the patient's words -->
+    <section id="screen-talk" class="screen" hidden>
+      <div class="bolo-says">
+        <span class="label">Bolo</span>
+        <p id="bolo-line" aria-live="polite"></p>
+      </div>
+      <div id="status" class="status" data-state="idle">
+        <span class="dot"></span><span id="status-text"></span>
+        <span class="level" aria-hidden="true"><span id="level"></span></span>
+      </div>
+      <label class="answer">
+        <span class="label">Patient's words</span>
+        <textarea id="answer" rows="3" placeholder="Hold Caps Lock and speak…"></textarea>
+      </label>
+      <div class="answer-tools">
+        <span class="hint"><span class="flow-hint">🎙 Wispr Flow</span> hold <kbd>Caps Lock</kbd>, speak, release. Sends after a short pause.</span>
+        <button id="browser-mic" class="btn" title="Backup if Wispr Flow is not installed">🎤 Browser mic</button>
+        <button id="send" class="btn btn-primary">Send ↵</button>
+      </div>
+      <div id="yesno" class="yesno" hidden>
+        <button id="yes" class="btn btn-yes">1 · हाँ</button>
+        <button id="no" class="btn btn-no">2 · ना</button>
+      </div>
+    </section>
+
+    <!-- 3. Token -->
+    <section id="screen-token" class="screen token-screen" hidden>
+      <span class="label">Token · टोकन</span>
+      <div id="token-value" class="token">----</div>
+      <p id="token-message"></p>
+      <div id="sms" class="sms"></div>
+      <div class="row">
+        <button id="repeat" class="btn btn-xl">1 · 🔁 दोबारा सुनें</button>
+        <button id="next" class="btn btn-primary btn-xl">Next patient →</button>
+      </div>
+    </section>
+
+    <!-- 4. Emergency -->
+    <section id="screen-emergency" class="screen" hidden>
+      <div class="emergency">
+        <h1>🚨 EMERGENCY COUNTER</h1>
+        <p id="emergency-message"></p>
+        <p><strong id="emergency-flags"></strong></p>
+        <p id="emergency-token"></p>
+      </div>
+      <button id="next-emergency" class="btn btn-xl">Next patient →</button>
+    </section>
+
+    <details class="transcript">
+      <summary>Conversation (for the demo)</summary>
+      <ol id="transcript-list"></ol>
+    </details>
+  </main>
+
+  <script type="module" src="/js/kiosk/kiosk.js"></script>
+</body>
+</html>

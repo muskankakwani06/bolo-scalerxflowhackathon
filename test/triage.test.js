@@ -28,6 +28,13 @@ test("rules extract a Bhojpuri complaint and keep the original words", () => {
   assert.equal(ex.complaint.original, "हमार कमर बइठ गइल बा, पाँच दिन से");
 });
 
+test("an age is not mistaken for a duration", () => {
+  const ex = rules.extractAnswer({ slot: "intake", text: "main 40 saal ki aurat hoon", mode: "open", patient: {} });
+  assert.equal(ex.age, 40);
+  assert.equal(ex.sex, "female");
+  assert.equal(ex.duration.english, "");
+});
+
 test("unknown medicines are never guessed", () => {
   const ex = rules.extractAnswer({ slot: "meds", text: "haan ek goli leta hoon dukaan wali", mode: "open", patient: {} });
   assert.match(ex.meds.english, /unclear – check with patient/);
@@ -40,6 +47,12 @@ test("prescription explanation in Hindi has no guesswork", () => {
   assert.match(text, /खाना खाने के बाद/);
   assert.match(text, /5 दिन तक/);
   assert.match(text, /भारी सामान मत उठाइए/);
+  assert.match(text, /^दवाई 1 \(Paracetamol\): दिन में तीन बार/);
+});
+
+test("advice with a frequency is not mistaken for a medicine", () => {
+  const text = rules.explain("Hot water compress twice daily.", "hi");
+  assert.equal(text, "गरम पानी से सिकाई कीजिए।");
 });
 
 test("merging fills empty fields; corrections overwrite", () => {

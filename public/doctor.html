@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolo Doctor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Sans+Oriya:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Bolo <small>Doctor</small></a>
+    <span id="engine" class="badge">AI…</span>
+    <span class="spacer"></span>
+    <a class="btn" href="/kiosk" target="_blank">Open kiosk ↗</a>
+  </header>
+
+  <main class="doctor">
+    <aside class="queue">
+      <input id="search" type="search" placeholder="Token or phone number" aria-label="Search by token or phone">
+      <span class="label">Today's queue · <span id="queue-count">0</span></span>
+      <ul id="queue-list" class="queue-list"></ul>
+    </aside>
+    <section id="detail" class="detail">
+      <div class="empty card">Select a patient, or search by token or phone number.</div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/doctor/doctor.js"></script>
+</body>
+</html>
