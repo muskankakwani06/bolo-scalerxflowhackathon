@@ -1,0 +1,20 @@
+{
+  "name": "bolo",
+  "version": "1.0.0",
+  "description": "Bolo: a voice-first OPD helper for Indian government hospitals. Patients speak, doctors read; Wispr Flow is the speech-to-text layer.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --watch --env-file-if-exists=.env server/index.js",
+    "reset": "node server/scripts/reset.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "express": "5.1.0"
+  }
+}

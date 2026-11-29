@@ -1,0 +1,133 @@
+[
+  {
+    "id": "demo-ramesh",
+    "token": "3142",
+    "phone": "9876500001",
+    "createdAt": "2026-11-29T03:40:00.000Z",
+    "updatedAt": "2026-11-29T03:46:00.000Z",
+    "status": "waiting",
+    "lang": "bho",
+    "age": 34,
+    "sex": "male",
+    "complaint": { "original": "हमार कमर बइठ गइल बा, ईंटा उठावत घरी दरद भइल", "english": "lower back pain / weakness, started while lifting bricks" },
+    "duration": { "original": "पाँच दिन से", "english": "5 days" },
+    "location": { "original": "कमर में", "english": "lower back" },
+    "fever": true,
+    "meds": { "original": "दुकान से पियर गोली लिहनी", "english": "yellow tablet from a shop (name unknown) – check with patient" },
+    "history": { "original": "ना, कुछु ना भइल", "english": "none reported" },
+    "pregnant": null,
+    "otherSymptoms": ["mild fever at night"],
+    "redFlags": [],
+    "phrases": [
+      { "original": "कमर बइठ गइल", "english": "lower back pain / weakness", "unclear": false },
+      { "original": "रात में तनी बुखार", "english": "mild fever at night", "unclear": false },
+      { "original": "पियर गोली", "english": "yellow tablet – name unknown, check with patient", "unclear": true }
+    ],
+    "asked": { "complaint": true, "intake": true, "duration": true, "location": true, "fever": true, "meds": true, "history": true },
+    "transcript": [
+      { "role": "bolo", "text": "नमस्ते, मैं बोलो हूँ। अपनी भाषा में बोलिए।", "at": "2026-11-29T03:40:05.000Z" },
+      { "role": "patient", "text": "हमार कमर बइठ गइल बा, ईंटा उठावत घरी दरद भइल। रात में तनी बुखार भी लागेला।", "at": "2026-11-29T03:40:30.000Z" },
+      { "role": "bolo", "text": "ई तकलीफ कब से बा?", "at": "2026-11-29T03:41:00.000Z" },
+      { "role": "patient", "text": "पाँच दिन से", "at": "2026-11-29T03:41:10.000Z" },
+      { "role": "bolo", "text": "अबहीं कवनो दवाई खात बानी? ओकर नाम भा रंग बताईं।", "at": "2026-11-29T03:42:00.000Z" },
+      { "role": "patient", "text": "दुकान से पियर गोली लिहनी", "at": "2026-11-29T03:42:15.000Z" }
+    ],
+    "incomplete": false,
+    "corrections": [],
+    "summaryDisputed": false,
+    "audio": null,
+    "prescription": null,
+    "notes": "",
+    "checkins": [],
+    "flagged": false,
+    "flagReason": null
+  },
+  {
+    "id": "demo-sabitri",
+    "token": "2087",
+    "phone": "9437100002",
+    "createdAt": "2026-11-26T04:10:00.000Z",
+    "updatedAt": "2026-11-29T02:00:00.000Z",
+    "status": "seen",
+    "lang": "or",
+    "age": 68,
+    "sex": "female",
+    "complaint": { "original": "ଆଣ୍ଠୁ ବିନ୍ଧା, ପରିସ୍ରା କଲେ ଜଳେ", "english": "knee pain; burning urination" },
+    "duration": { "original": "ଦୁଇ ସପ୍ତାହ ହେଲା", "english": "2 weeks" },
+    "location": { "original": "ଦୁଇ ଆଣ୍ଠୁ", "english": "both knees" },
+    "fever": false,
+    "meds": { "original": "ସୁଗାର ପାଇଁ ଧଳା ଗୋଳି ଖାଉଛି", "english": "white tablet for sugar (name unknown) – check with patient" },
+    "history": { "original": "ସୁଗାର ଅଛି", "english": "Diabetes (sugar)" },
+    "pregnant": null,
+    "otherSymptoms": ["burning urination"],
+    "redFlags": [],
+    "phrases": [
+      { "original": "ଆଣ୍ଠୁ ବିନ୍ଧା", "english": "knee pain", "unclear": false },
+      { "original": "ପରିସ୍ରା କଲେ ଜଳେ", "english": "burning while urinating", "unclear": false },
+      { "original": "ଧଳା ଗୋଳି", "english": "white tablet – name unknown, check with patient", "unclear": true }
+    ],
+    "asked": { "complaint": true, "intake": true, "duration": true, "location": true, "fever": true, "meds": true, "history": true },
+    "transcript": [
+      { "role": "bolo", "text": "नमस्ते, मैं बोलो हूँ। अपनी भाषा में बोलिए।", "at": "2026-11-26T04:10:05.000Z" },
+      { "role": "patient", "text": "ମୋର ଆଣ୍ଠୁ ବିନ୍ଧା, ଆଉ ପରିସ୍ରା କଲେ ଜଳେ।", "at": "2026-11-26T04:10:30.000Z" }
+    ],
+    "incomplete": false,
+    "corrections": [],
+    "summaryDisputed": false,
+    "audio": null,
+    "prescription": {
+      "doctorText": "Nitrofurantoin 100 mg twice a day after food for 5 days.\nParacetamol 500 mg only if knee pain, not more than 3 times a day.\nDrink plenty of water.\nBring your sugar tablet strip on the next visit.",
+      "explanation": "ପ୍ରଥମ ଔଷଧ (Nitrofurantoin): ଦିନକୁ ଦୁଇ ଥର, ଖାଇବା ପରେ, ପାଞ୍ଚ ଦିନ ପର୍ଯ୍ୟନ୍ତ। ଦ୍ୱିତୀୟ ଔଷଧ (Paracetamol): ଆଣ୍ଠୁ ବିନ୍ଧିଲେ ଖାଆନ୍ତୁ, ଦିନକୁ ତିନି ଥରରୁ ଅଧିକ ନୁହେଁ। ବହୁତ ପାଣି ପିଅନ୍ତୁ। ପରଥର ଆସିବାବେଳେ ସୁଗାର ଔଷଧର ପାତା ସାଙ୍ଗରେ ଆଣନ୍ତୁ।",
+      "approvedAt": "2026-11-26T04:20:00.000Z",
+      "replays": 2,
+      "source": "seed"
+    },
+    "notes": "Check urine sugar. Ask family to read the sugar tablet strip.",
+    "checkins": [
+      { "answer": "yes", "at": "2026-11-27T05:00:00.000Z" },
+      { "answer": "no", "at": "2026-11-28T05:00:00.000Z" },
+      { "answer": "no", "at": "2026-11-29T05:00:00.000Z" }
+    ],
+    "flagged": true,
+    "flagReason": "Missed medicine on 2 days"
+  },
+  {
+    "id": "demo-arjun",
+    "token": "5021",
+    "phone": "9812300003",
+    "createdAt": "2026-11-29T04:05:00.000Z",
+    "updatedAt": "2026-11-29T04:06:00.000Z",
+    "status": "red",
+    "lang": "hi",
+    "age": 24,
+    "sex": "male",
+    "complaint": { "original": "Main 24 saal ka hoon, subah se chest mein pressure hai aur saans phool rahi hai", "english": "chest pressure with breathlessness" },
+    "duration": { "original": "subah se", "english": "since this morning" },
+    "location": { "original": "chest", "english": "chest" },
+    "fever": null,
+    "meds": null,
+    "history": null,
+    "pregnant": null,
+    "otherSymptoms": [],
+    "redFlags": ["chest pain", "breathlessness"],
+    "phrases": [
+      { "original": "chest mein pressure", "english": "chest pain / pressure", "unclear": false },
+      { "original": "saans phool rahi hai", "english": "breathlessness", "unclear": false }
+    ],
+    "asked": { "complaint": true },
+    "transcript": [
+      { "role": "bolo", "text": "नमस्ते, मैं बोलो हूँ। अपनी भाषा में बोलिए।", "at": "2026-11-29T04:05:05.000Z" },
+      { "role": "patient", "text": "Main 24 saal ka hoon, subah se chest mein pressure hai aur saans phool rahi hai", "at": "2026-11-29T04:05:30.000Z" },
+      { "role": "bolo", "text": "यह ज़रूरी है। कृपया अभी तुरंत इमरजेंसी काउंटर पर जाइए।", "at": "2026-11-29T04:05:35.000Z" }
+    ],
+    "incomplete": true,
+    "corrections": [],
+    "summaryDisputed": false,
+    "audio": null,
+    "prescription": null,
+    "notes": "",
+    "checkins": [],
+    "flagged": false,
+    "flagReason": null
+  }
+]
